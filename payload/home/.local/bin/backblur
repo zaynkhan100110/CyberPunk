@@ -10,4 +10,4 @@ hyprctl keyword decoration:blur:size "$size" >/dev/null
 hyprctl keyword decoration:blur:passes 2 >/dev/null
 hyprctl keyword general:active_opacity "$p" >/dev/null
 hyprctl keyword general:inactive_opacity "$p" >/dev/null
-printf 'Application window blur updated: %s (blur size %s; opacity %s).\n' "$1" "$size" "$p"
+printf 'Application window opacity set to %s; compositor blur size %s.\n' "$1" "$size"

@@ -74,7 +74,7 @@ Screenshots were captured using [CyberShot](https://github.com/zaynkhan100110/Cy
 - Dynamic wallpaper and Waybar color customization through `changewall`.
 - Terminal logo customization through `neochange`.
 - XDG desktop portal configuration.
-- SDDM login screen theme deployment.
+- SDDM login screen theme deployment and explicit active-theme selection.
 - Package installation through Pacman.
 - Managed file backups before deployment.
 - Installation planning mode.
@@ -166,13 +166,17 @@ During installation:
 
 **SDDM is not enabled automatically.**
 
-If you choose Yes, the installer runs:
+If you choose Yes, the installer enables `sddm.service` for future boots. The package also installs an SDDM configuration fragment selecting `night-city-blackwall` as the active theme. It does not start or restart the current graphical session, and it does not disable another display manager.
+
+After reboot, if the themed greeter does not appear, inspect the active display manager:
 
 ```bash
-sudo systemctl enable sddm.service
+systemctl status display-manager.service
+readlink -f /etc/systemd/system/display-manager.service
+systemctl get-default
 ```
 
-This enables SDDM for future boots. It does not start or restart the current graphical session.
+If another greeter is already enabled, resolve that conflict deliberately before switching to SDDM. Do not enable two display managers at once.
 
 ### Important package note
 
@@ -265,6 +269,22 @@ Successful testing on one system does not guarantee compatibility with every Arc
 
 ---
 
+## Repairing or updating an existing CyberPunk installation
+
+If CyberPunk was installed from an earlier archive, extract this updated package and
+run the installer again. It backs up the managed files before replacing them:
+
+```bash
+./scripts/verify.sh
+./scripts/install.sh --plan
+./scripts/install.sh --apply
+```
+
+Choose `YES` at the confirmation prompt. When asked whether to enable SDDM, choose
+`y` only if SDDM should be your display manager. Open a new terminal after the update
+so the `~/.local/bin` PATH addition is loaded. Existing display-manager conflicts
+must be checked before rebooting.
+
 ## Customization Tools
 
 CyberPunk includes two small customization utilities.
@@ -301,14 +321,16 @@ Example:
 changewall ~/Pictures/wallpaper.jpg
 ```
 
-The wallpaper and theme colors are updated together to maintain a consistent desktop appearance.
+The wallpaper and theme colors are updated together to maintain a consistent desktop appearance. `changewall --random` selects one of the bundled wallpapers.
 
 ---
 
 ### Blur and transparency controls
 
 The three commands accept a percentage from `0%` to `100%`, including decimals
-such as `80.9%`. They require an active Hyprland session.
+such as `80.9%`. They require an active Hyprland session. The installer also adds
+`~/.local/bin` to Bash's PATH; open a new terminal or run `source ~/.bashrc` after
+updating an existing installation before using these commands.
 
 ```bash
 backblur 81%

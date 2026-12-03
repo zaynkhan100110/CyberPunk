@@ -4,15 +4,7 @@ source "$HOME/.local/bin/cyberarch-blur-common"
 [[ $# -eq 1 ]] || { echo "Usage: wayblur <0-100%>"; exit 2; }
 p="$(parse_percent "$1")"
 need_hypr
-state="$HOME/.local/state/cyberpunk-theme"
-mkdir -p "$state"
-printf '%s\n' "$p" > "$state/waybar-opacity"
-css="$HOME/.config/waybar/blur-opacity.css"
-printf '@define-color cyber_waybar_bg alpha(@wallust_bg, %s);\n' "$p" > "$css"
-hyprctl keyword layerrule "blur, waybar" >/dev/null
-hyprctl keyword layerrule "ignore_alpha 0.15, waybar" >/dev/null
-pkill -x waybar 2>/dev/null || true
-sleep 1
-THEME="$HOME/.local/share/cyberpunk-theme"
-waybar -c "$THEME/waybar/config.jsonc" -s "$THEME/waybar/style.css" >"$HOME/.cache/cyberpunk-waybar.log" 2>&1 &
-printf 'Waybar background opacity set to %s; Hyprland layer blur enabled.\n' "$p"
+mkdir -p "$HOME/.local/state/cyberpunk-theme"
+printf '%s\n' "$p" > "$HOME/.local/state/cyberpunk-theme/waybar-opacity"
+apply_waybar_blur "$p"
+printf 'Waybar background opacity set to %s; layer blur enabled.\n' "$1"

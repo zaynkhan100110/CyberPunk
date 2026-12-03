@@ -15,7 +15,7 @@ window {
 
 #outer-box {
     padding: 10px;
-    background-color: @wallust_bg;
+    background-color: alpha(@wallust_bg, 0.97);
     border: 2px solid #353943;
     border-top: 6px solid #FF003C;
     border-left: 5px solid #FCEE0A;
@@ -45,7 +45,7 @@ window {
 
 #inner-box {
     padding: 3px;
-    background-color: @wallust_bg;
+    background-color: alpha(@wallust_bg, 0.98);
     border-left: 1px solid #292D36;
 }
 
@@ -95,5 +95,6 @@ window {
 
 #scroll {
     margin-top: 4px;
+    background-color: alpha(@wallust_bg, 0.98);
     border-top: 1px solid #393D47;
 }

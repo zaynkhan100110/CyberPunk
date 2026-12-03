@@ -87,6 +87,12 @@ else
     bad 'Wallpaper and Wallust path integration'
 fi
 
+if grep -Fq 'image_source="$HOME/.config/neofetch/cyber_neo.jpg"' payload/home/.config/neofetch/config.conf; then
+    pass 'Default Neofetch config uses the replaceable Cyberpunk image'
+else
+    bad 'Default Neofetch config does not use the Cyberpunk image'
+fi
+
 if [[ -d payload ]] && ! find payload -mindepth 1 ! -type d ! -type f -print -quit | grep -q .; then
     pass 'Payload contains only regular files and directories'
 else
@@ -98,6 +104,11 @@ for script in \
     payload/home/.local/bin/cyberarch-random-wallpaper \
     payload/home/.local/bin/cyberarch-waybar-identity \
     payload/home/.local/bin/neochange \
+    payload/home/.local/bin/changewall \
+    payload/home/.local/bin/backblur \
+    payload/home/.local/bin/wayblur \
+    payload/home/.local/bin/uniblur \
+    payload/home/.local/bin/cyberarch-blur-common \
     payload/home/.local/bin/cyberarch-screenshot \
     payload/home/.local/bin/cyberarch-start-dunst \
     payload/home/.local/bin/cyberarch-toggle-waybar \
@@ -127,6 +138,8 @@ if [[ -s scripts/recovery-state.sh ]] && grep -q 'INSTALL-STATE:' scripts/recove
    grep -q 'cyber_sddm_prompt_boot_enable' scripts/install.sh &&
    grep -q 'cyber_sddm_enable_at_boot' scripts/install.sh &&
    grep -q 'Enable SDDM at boot' scripts/sddm-integration.sh &&
+   grep -Fq 'Current=night-city-blackwall' payload/usr/lib/sddm/sddm.conf.d/10-cyberpunk.conf &&
+   grep -Fq 'export PATH="$HOME/.local/bin:$PATH"' scripts/bashrc-integration.sh &&
    grep -q '\$THEME_DIR/hypr/wallpaper-borders.sh' payload/home/.local/bin/cyberarch-wallpaper &&
    ! grep -q 'cybershot hotkey' payload/home/.config/hypr/hyprland.lua &&
    grep -q 'cyberarch-start-dunst' payload/home/.config/hypr/hyprland.lua &&
