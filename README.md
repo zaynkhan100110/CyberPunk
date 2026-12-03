@@ -305,6 +305,31 @@ The wallpaper and theme colors are updated together to maintain a consistent des
 
 ---
 
+### Blur and transparency controls
+
+The three commands accept a percentage from `0%` to `100%`, including decimals
+such as `80.9%`. They require an active Hyprland session.
+
+```bash
+backblur 81%
+backblur 80.9%
+
+wayblur 81%
+wayblur 80.9%
+
+uniblur 81%
+uniblur 80.9%
+```
+
+- `backblur` adjusts Hyprland-managed application window opacity and the compositor blur size (Hyprland applies that blur globally to eligible surfaces).
+- `wayblur` adjusts the Waybar background alpha and enables the Waybar layer blur rule.
+- `uniblur` applies the global Hyprland window blur/opacity settings and enables Waybar layer blur.
+
+The percentage controls opacity/strength; Hyprland's blur size is mapped to its supported
+integer range (0–20). These are runtime changes and may need to be reapplied after a
+Hyprland restart. GTK applications that do not expose translucent surfaces cannot be
+forced to render a true backdrop blur by CSS alone.
+
 ## Cyber Project Collection (Don't get idea about `CS`)
 
 CyberPunk is part of a collection of independent Cyber projects.
